@@ -34,7 +34,7 @@ export default function ProjectSection() {
       try {
         setLoading(true);
         const response = await fetch(
-          `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=10`,
+          `https://api.github.com/users/${GITHUB_USERNAME}/repos?sort=updated&per_page=30`,
         );
         if (!response.ok) throw new Error("Gagal terhubung ke API GitHub.");
         const data = await response.json();
