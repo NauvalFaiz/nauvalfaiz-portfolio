@@ -1,65 +1,134 @@
-import Image from "next/image";
+"use client";
+
+import dynamic from "next/dynamic";
+import { motion } from "framer-motion"; // Impor Framer Motion
+import SideRays from "@/components/ui/side-rays";
+import BlurText from "@/components/BlurText";
+import Navbar from "@/components/ui/Navbar";
+import AboutSection from "@/components/ui/AboutSection";
+import ProjectSection from "@/components/ui/ProjectSection";
+import CollaborateSection from "@/components/ui/CollaborateSection";
+
+import { techLogos } from "@/data/portfolioData";
+
+if (typeof window !== 'undefined') {
+  const originalWarn = console.warn;
+  console.warn = (...args) => {
+    if (args[0] && (typeof args[0] === 'string') && (args[0].includes('THREE.Clock') || args[0].includes('deprecated parameters'))) {
+      return;
+    }
+    originalWarn(...args);
+  };
+}
+
+const Lanyard = dynamic(
+  () => import("@/components/ui/lanyard").catch((err) => {
+    console.error("Lanyard Error:", err);
+    return () => <div>Failed to load Lanyard</div>;
+  }),
+  { ssr: false }
+);
+
+// Varian Animasi untuk Reusable Scroll Animation
+const fadeInUpVariants = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { 
+    opacity: 1, 
+    y: 0,
+    transition: { duration: 0.8, ease: "easeOut" }
+  }
+};
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.js file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
+    <div className="relative min-h-screen bg-[#0d0b11] text-zinc-50 font-sans overflow-x-hidden selection:bg-purple-500/30 scroll-smooth">
+
+      <Navbar />
+
+      {/* Efek Latar Belakang */}
+      <div className="absolute inset-0 w-full min-h-screen opacity-50 pointer-events-none z-0">
+        <SideRays speed={1.2} rayColor1="#3b82f6" rayColor2="#a855f7" intensity={2.0} spread={2.0} origin="top-right" tilt={5} opacity={0.6} />
+      </div>
+
+      <div className="relative z-10 w-full flex flex-col items-center">
+
+        {/* ==================== 1. SECTION: HOME (Animasi Langsung Load) ==================== */}
+        <motion.section 
+          id="home" 
+          initial="hidden"
+          animate="visible"
+          variants={fadeInUpVariants}
+          className="w-full max-w-6xl min-h-screen flex items-center justify-center p-6 md:p-12 pt-28 md:pt-32"
+        >
+          <div className="w-full grid grid-cols-1 md:grid-cols-2 items-center gap-12">
+            <div className="flex flex-col justify-center text-left space-y-5">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-purple-500/30 bg-purple-500/10 text-purple-400 text-xs font-medium w-fit animate-pulse">
+                👨‍🎤 Available for Freelance & Remote Work
+              </div>
+              <h1 className="text-4xl md:text-6xl font-extrabold text-zinc-50 tracking-tight leading-tight">
+                <BlurText
+                  as="span"
+                  text="Creative"
+                  animateBy="letters"
+                  className="inline-block"
+                />
+                {" "}
+                <span className="bg-linear-to-r from-sky-400 via-purple-400 to-pink-500 bg-clip-text text-transparent">
+                  Mobile & Web
+                </span>
+                {" "}
+                <BlurText
+                  as="span"
+                  text="Developer"
+                  delay={50}
+                  className="inline-block"
+                />
+              </h1>
+              <p className="text-zinc-400 text-base md:text-lg leading-relaxed max-w-md">
+                Halo! Saya Nauval Faiz. Fokus membangun ekosistem aplikasi performa tinggi menggunakan Flutter, React, dan Next.js.
+              </p>
+            </div>
+
+            <div className="relative w-full h-112.5 md:h-137.5 flex items-center justify-center rounded-2xl bg-[#120F17]/20 border border-zinc-800/40 backdrop-blur-sm">
+              <Lanyard transparent={true} lanyardImage="/Lanyard.png" frontImage="/frond.jpg" />
+            </div>
+          </div>
+        </motion.section>
+
+        {/* ==================== 2. SECTION: ABOUT (Scroll Animated) ==================== */}
+        <motion.div 
+          className="w-full flex justify-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUpVariants}
+        >
+          <AboutSection techLogos={techLogos} />
+        </motion.div>
+
+        {/* ==================== 3. SECTION: PROJECT (Scroll Animated) ==================== */}
+        <motion.div 
+          className="w-full flex justify-center"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={fadeInUpVariants}
+        >
+          <ProjectSection />
+        </motion.div>
+
+        {/* ==================== 4. SECTION: LET'S COLLABORATE (Scroll Animated) ==================== */}
+        <motion.div 
+          className="w-full"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-80px" }}
+          variants={fadeInUpVariants}
+        >
+          <CollaborateSection />
+        </motion.div>
+
+      </div>
     </div>
   );
 }
